@@ -7,9 +7,22 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
+
+func wait(c *gin.Context) {
+	stall, _ := c.GetQuery("stall")
+	if stall != "" {
+		if iStall, err := strconv.Atoi(stall); err == nil {
+			time.Sleep(time.Millisecond * time.Duration(iStall))
+		} else {
+			fmt.Printf("err: %s", err.Error())
+		}
+	}
+	c.Next()
+}
 
 func done(c *gin.Context) {
 	content, _ := c.GetQuery("content")
@@ -30,7 +43,6 @@ func done(c *gin.Context) {
 }
 
 func get(c *gin.Context) {
-	done(c)
 }
 
 func putAndPost(c *gin.Context) {
@@ -43,7 +55,6 @@ func putAndPost(c *gin.Context) {
 	} else {
 		fmt.Printf("content: %s\n", body)
 	}
-	done(c)
 }
 
 func main() {
@@ -53,9 +64,9 @@ func main() {
 		c.Next()
 	})
 
-	r.GET("/", get)
-	r.POST("/", putAndPost)
-	r.PUT("/", putAndPost)
+	r.GET("/", wait, get, done)
+	r.POST("/", wait, putAndPost, done)
+	r.PUT("/*hello", wait, putAndPost, done)
 
 	r.Run(":8000")
 }
