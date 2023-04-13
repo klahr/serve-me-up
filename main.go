@@ -45,7 +45,7 @@ func done(c *gin.Context) {
 func get(c *gin.Context) {
 }
 
-func putAndPost(c *gin.Context) {
+func content(c *gin.Context) {
 	body, _ := io.ReadAll(c.Request.Body)
 	if c.GetHeader("Content-Encoding") == "gzip" {
 		r := bytes.NewReader(body)
@@ -55,6 +55,7 @@ func putAndPost(c *gin.Context) {
 	} else {
 		fmt.Printf("content: %s\n", body)
 	}
+	c.Next()
 }
 
 func main() {
@@ -65,8 +66,8 @@ func main() {
 	})
 
 	r.GET("/*x", wait, get, done)
-	r.POST("/*x", wait, putAndPost, done)
-	r.PUT("/*x", wait, putAndPost, done)
+	r.POST("/*x", wait, content, done)
+	r.PUT("/*x", wait, content, done)
 
 	r.Run(":8000")
 }
