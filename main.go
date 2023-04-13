@@ -64,9 +64,9 @@ func main() {
 		c.Next()
 	})
 
-	r.GET("/", wait, get, done)
-	r.POST("/", wait, putAndPost, done)
-	r.PUT("/*hello", wait, putAndPost, done)
+	r.GET("/*x", wait, get, done)
+	r.POST("/*x", wait, putAndPost, done)
+	r.PUT("/*x", wait, putAndPost, done)
 
 	r.Run(":8000")
 }
