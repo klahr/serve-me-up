@@ -69,5 +69,5 @@ func main() {
 	r.POST("/*x", wait, content, done)
 	r.PUT("/*x", wait, content, done)
 
-	r.Run(":8000")
+	r.Run(":8010")
 }
