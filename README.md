@@ -5,7 +5,7 @@ go build && ./serve-me-up
 ```
 
 ```bash
-curl -X POST -d 'Hello' localhost:8000
+curl -X POST -d 'Hello' localhost:8010
 ```
 
 ## Query Parameters
@@ -15,7 +15,7 @@ curl -X POST -d 'Hello' localhost:8000
 Pass this to return a specific status code of the request.
 
 ```bash
-curl 'localhost:8000?status=401'
+curl 'localhost:8010?status=401'
 ```
 
 ### content
@@ -23,7 +23,7 @@ curl 'localhost:8000?status=401'
 Pass this to return a content body.
 
 ```bash
-curl 'localhost:8000?content=Hello'
+curl 'localhost:8010?content=Hello'
 ```
 
 ### stall
@@ -31,5 +31,5 @@ curl 'localhost:8000?content=Hello'
 Pass this (milliseconds) to let the server stall for a time until responding.
 
 ```bash
-curl 'localhost:8000?stall=5000'
+curl 'localhost:8010?stall=5000'
 ```
